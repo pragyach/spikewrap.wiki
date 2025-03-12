@@ -81,44 +81,39 @@ Below is a high-level system design for the test suite implementation:
 - Introduce **parallel test execution** using SLURM job arrays to reduce test runtime.
 - Optimize logging and data retrieval to minimize storage overhead and maximize query speed.
 - Develop a **dashboard interface** for monitoring test execution and failure trends.
+`from llama_index import GPTSimpleVectorIndex
+from mcp import ModelContext
+import json
 
-``## Example Code Implementation`
+# Define MCP context for a test run
+test_context = ModelContext(
+    name="spikewrap_test",
+    description="Testing Spikewrap pipeline on HPC cluster",
+    metadata={
+        "GPU": "A100",
+        "SLURM": True,
+        "Singularity": "3.8.0",
+    },
+)
 
-````python`
-`from llama_index import GPTSimpleVectorIndex`
-`from mcp import ModelContext`
-`import json`
+# Execute test and capture results
+def run_test():
+    result = {
+        "test_id": "001",
+        "status": "Failed",
+        "error": "Out of memory on GPU",
+    }
+    return result
 
-`# Define MCP context for a test run`
-`test_context = ModelContext(`
-    `name="spikewrap_test",`
-    `description="Testing Spikewrap pipeline on HPC cluster",`
-    `metadata={`
-        `"GPU": "A100",`
-        `"SLURM": True,`
-        `"Singularity": "3.8.0",`
-    `},`
-`)`
+test_results = run_test()
 
-`# Execute test and capture results`
-`def run_test():`
-    `result = {`
-        `"test_id": "001",`
-        `"status": "Failed",`
-        `"error": "Out of memory on GPU",`
-    `}`
-    `return result`
+# Store test results in LlamaIndex
+index = GPTSimpleVectorIndex()
+index.insert(json.dumps(test_results))
 
-``test_results = run_test()``
-
-``# Store test results in LlamaIndex``
-``index = GPTSimpleVectorIndex()``
-``index.insert(json.dumps(test_results))``
-
-``# Query test failures``
-``query_result = index.query("Show me recent test failures")``
-``print(query_result)``
-`````
+# Query test failures
+query_result = index.query("Show me recent test failures")
+print(query_result)`
 
 ## Expected Benefits
 
