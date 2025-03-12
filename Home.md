@@ -82,7 +82,7 @@ Below is a high-level system design for the test suite implementation:
 - Optimize logging and data retrieval to minimize storage overhead and maximize query speed.
 - Develop a **dashboard interface** for monitoring test execution and failure trends.
 
-`## Example Code Implementation`
+``## Example Code Implementation`
 
 ````python`
 `from llama_index import GPTSimpleVectorIndex`
@@ -109,15 +109,15 @@ Below is a high-level system design for the test suite implementation:
     `}`
     `return result`
 
-`test_results = run_test()`
+``test_results = run_test()``
 
-`# Store test results in LlamaIndex`
-`index = GPTSimpleVectorIndex()`
-`index.insert(json.dumps(test_results))`
+``# Store test results in LlamaIndex``
+``index = GPTSimpleVectorIndex()``
+``index.insert(json.dumps(test_results))``
 
-`# Query test failures`
-`query_result = index.query("Show me recent test failures")`
-`print(query_result)`
+``# Query test failures``
+``query_result = index.query("Show me recent test failures")``
+``print(query_result)``
 `````
 
 ## Expected Benefits
